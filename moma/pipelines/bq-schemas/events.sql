@@ -26,6 +26,9 @@ CREATE TABLE `moma-dw.moma_apps.events` (
     event_type STRING,
     allow_museum_admission BOOL DEFAULT false,
     reminder_emarsys_event_id STRING,
+    requires_general_admission BOOL,
+    event_group_id INT64,
+    show_in_ga_ticketing BOOL,
     PRIMARY KEY (id) NOT ENFORCED,
     FOREIGN KEY (price_list_id) REFERENCES `moma-dw.moma_apps.price_lists`(id) NOT ENFORCED
 )
@@ -59,7 +62,10 @@ CREATE TABLE `moma-membership.moma_import.events` (
     price_list_id INT64,
     event_type STRING,
     allow_museum_admission BOOL DEFAULT false,
-    reminder_emarsys_event_id STRING
+    reminder_emarsys_event_id STRING,
+    requires_general_admission BOOL,
+    event_group_id INT64,
+    show_in_ga_ticketing BOOL
 )
 PARTITION BY TIMESTAMP_TRUNC(created_at, MONTH) OPTIONS (require_partition_filter = TRUE);
 
@@ -92,6 +98,9 @@ CREATE TABLE `moma-dw.moma_apps_staging.events` (
     event_type STRING,
     allow_museum_admission BOOL DEFAULT false,
     reminder_emarsys_event_id STRING,
+    requires_general_admission BOOL,
+    event_group_id INT64,
+    show_in_ga_ticketing BOOL,
     PRIMARY KEY (id) NOT ENFORCED,
     FOREIGN KEY (price_list_id) REFERENCES `moma-dw.moma_apps_staging.price_lists`(id) NOT ENFORCED
 )
@@ -125,7 +134,10 @@ CREATE TABLE `moma-apps-staging.moma_import.events` (
     price_list_id INT64,
     event_type STRING,
     allow_museum_admission BOOL DEFAULT false,
-    reminder_emarsys_event_id STRING
+    reminder_emarsys_event_id STRING,
+    requires_general_admission BOOL,
+    event_group_id INT64,
+    show_in_ga_ticketing BOOL
 )
 PARTITION BY TIMESTAMP_TRUNC(created_at, MONTH) OPTIONS (require_partition_filter = TRUE);
 

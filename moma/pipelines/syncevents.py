@@ -33,6 +33,9 @@ class Event:
         event_type: str
         allow_museum_admission: bool
         reminder_emarsys_event_id: str
+        requires_general_admission: bool
+        event_group_id: int
+        show_in_ga_ticketing: bool
 
     name='Events'
     job_name='import-events'
@@ -65,7 +68,10 @@ class Event:
             {'name': 'price_list_id', 'type': 'INT64', 'mode': 'NULLABLE'},
             {'name': 'event_type', 'type': 'STRING', 'mode': 'NULLABLE'},
             {'name': 'allow_museum_admission', 'type': 'BOOL', 'mode': 'NULLABLE'},
-            {'name': 'reminder_emarsys_event_id', 'type': 'STRING', 'mode': 'NULLABLE'}
+            {'name': 'reminder_emarsys_event_id', 'type': 'STRING', 'mode': 'NULLABLE'},
+            {'name': 'requires_general_admission', 'type': 'BOOL', 'mode': 'NULLABLE'},
+            {'name': 'event_group_id', 'type': 'INT64', 'mode': 'NULLABLE'},
+            {'name': 'show_in_ga_ticketing', 'type': 'BOOL', 'mode': 'NULLABLE'}
         ]
   }
 
@@ -100,7 +106,10 @@ class Event:
                 price_list_id,
                 event_type,
                 allow_museum_admission::text,
-                reminder_emarsys_event_id
+                reminder_emarsys_event_id,
+                requires_general_admission::text,
+                event_group_id,
+                show_in_ga_ticketing::text
             FROM events
             WHERE updated_at >= timestamp '{begin.isoformat()}';
         """
@@ -114,6 +123,8 @@ class Event:
         d['require_phone_number'] = d['require_phone_number'] == 'true'
         d['reminder_email_enabled'] = d['reminder_email_enabled'] == 'true'
         d['allow_museum_admission'] = d['allow_museum_admission'] == 'true'
+        d['requires_general_admission'] = d['requires_general_admission'] == 'true'
+        d['show_in_ga_ticketing'] = d['show_in_ga_ticketing'] == 'true'
 
         if d['start_date'] == '3000-01-01 00:00:00.000000':
             d['start_date'] = None
